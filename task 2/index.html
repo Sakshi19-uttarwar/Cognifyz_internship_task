@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Form - Task 2</title>
+</head>
+<body style="background:lightyellow; font-family:Arial;">
+
+<h2 style="color:purple;">My Simple Form</h2>
+
+<form id="myForm" style="background:white; padding:20px; width:300px; border-radius:10px;">
+  Name:<br>
+  <input type="text" id="name" style="width:100%; padding:8px;"><br><br>
+
+  Email:<br>
+  <input type="text" id="email" style="width:100%; padding:8px;"><br><br>
+
+  Age:<br>
+  <input type="number" id="age" style="width:100%; padding:8px;"><br><br>
+
+  <input type="submit" value="Submit" style="background:green; color:white; padding:10px; border:none;">
+</form>
+
+<script>
+let tempStorage = []; 
+
+document.getElementById("myForm").onsubmit = function(e){
+  e.preventDefault(); 
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let age = document.getElementById("age").value;
+
+  
+  if(name === ""){
+    alert("Name empty 😡");
+    return;
+  }
+  if(email === ""){
+    alert("Email empty 😤");
+    return;
+  }
+  if(age <= 0){
+    alert("Age invalid 👶");
+    return;
+  }
+
+ 
+  tempStorage.push({name,email,age});
+  alert("Data saved ✅\nCurrent storage: " + JSON.stringify(tempStorage));
+
+  
+  document.getElementById("myForm").reset();
+}
+</script>
+
+</body>
+</html>
